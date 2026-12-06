@@ -1,118 +1,129 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>6 December 2026 - the world in one image</title>
+<title>6 December 2026 — the world in one image</title>
 <style>
-  :root{
-    --bg:#0b0f18; --panel:#141a26; --panel2:#171e2c; --line:#26303f;
-    --ink:#f2f5fa; --dim:#a6b1c2; --faint:#7d8899; --red:#ff5a4e; --gold:#ffc857;
-    --blue:#63b3ff; --green:#5ee0a0; --purple:#c79bff; --orange:#ff9f43;
+  @page { margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    background: #0b0e13;
+    color: #e9e6dd;
+    font-family: "DejaVu Sans", sans-serif;
+    padding: 30px 34px 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  body{
-    width:1024px; height:1024px; background:var(--bg); color:var(--ink);
-    font-family:"DejaVu Sans", "Liberation Sans", system-ui, -apple-system, sans-serif;
-    display:flex; flex-direction:column; padding:30px 34px 30px; overflow:hidden;
+  .mast {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 2px solid #e9e6dd;
+    padding-bottom: 7px;
+    flex: 0 0 auto;
   }
-  header{display:flex; align-items:flex-end; justify-content:space-between; border-bottom:3px solid var(--red); padding-bottom:14px;}
-  .kicker{font-size:17px; letter-spacing:3.2px; color:var(--gold); font-weight:700; text-transform:uppercase;}
-  h1{font-size:58px; line-height:1.0; letter-spacing:-0.5px; margin-top:6px; font-weight:800;}
-  .sub{font-size:21px; color:var(--dim); margin-top:8px;}
-  .dateline{text-align:right; font-size:19px; color:var(--dim); line-height:1.35;}
-  .dateline b{display:block; font-size:30px; color:var(--ink); letter-spacing:.5px;}
-  .badge{display:inline-block; border:2px solid var(--red); color:var(--red); border-radius:999px;
-         padding:5px 14px; font-size:18px; font-weight:700; letter-spacing:1.5px; margin-bottom:6px;}
-  .grid{flex:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,1fr);
-        gap:16px 18px; padding-top:16px; min-height:0;}
-  .card{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1.5px solid var(--line);
-        border-radius:14px; padding:16px 18px 14px; display:flex; flex-direction:column; min-height:0; overflow:hidden;}
-  .top{display:flex; align-items:center; gap:12px; flex:0 0 auto;}
-  .ico{width:46px; height:46px; border-radius:11px; display:flex; align-items:center; justify-content:center;
-       background:#1d2635; border:1.5px solid var(--line); flex:0 0 auto;}
-  .ico svg{width:30px; height:30px;}
-  .kick{font-size:17px; letter-spacing:2.4px; font-weight:800; text-transform:uppercase;}
-  .where{font-size:16px; color:var(--faint); margin-top:1px;}
-  h2{font-size:24px; line-height:1.08; margin-top:8px; font-weight:800; letter-spacing:-.2px;}
-  p.detail{font-size:15px; line-height:1.26; color:var(--dim); margin-top:6px; flex:1 1 auto;}
-  footer{border-top:1.5px solid var(--line); margin-top:12px; padding-top:9px; display:flex;
-         justify-content:space-between; font-size:17px; color:var(--faint);}
-  footer b{color:var(--dim); font-weight:700;}
+  .mast .brand { font-size: 24px; font-weight: bold; letter-spacing: 2.5px; }
+  .mast .date { font-size: 17px; color: #b9c0cb; letter-spacing: 1px; }
+  .lead {
+    margin-top: 10px;
+    padding: 9px 14px;
+    border-left: 5px solid #ff5a3c;
+    background: #11161f;
+    flex: 0 0 auto;
+  }
+  .lead .t { font-family: "DejaVu Serif", serif; font-size: 29px; font-weight: bold; line-height: 1.08; }
+  .lead .s { font-size: 17.5px; color: #c3cad5; margin-top: 3px; }
+  .grid {
+    margin-top: 11px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 11px;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .card {
+    background: #141922;
+    border: 1px solid #2b3342;
+    padding: 12px 14px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .card .n {
+    font-size: 18.5px; font-weight: bold; color: #ff5a3c; letter-spacing: 1px;
+    flex: 0 0 auto;
+  }
+  .card .h {
+    font-family: "DejaVu Serif", serif;
+    font-size: 26px; font-weight: bold; line-height: 1.05;
+    margin-top: 5px;
+    flex: 0 0 auto;
+  }
+  .card .b {
+    font-size: 17.5px; line-height: 1.22; color: #c3cad5;
+    margin-top: 6px;
+    flex: 0 1 auto;
+  }
+  .foot {
+    flex: 0 0 auto;
+    display: flex; justify-content: space-between;
+    font-size: 13.5px; color: #8b93a1;
+    border-top: 1px solid #2b3342;
+    padding-top: 6px;
+    margin-top: 8px;
+  }
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <div class="kicker">The daily poster &middot; make.fun</div>
-    <h1>6 December 2026</h1>
-    <div class="sub">One day, six stories from around the world &mdash; as reported on Sunday 6 December 2026.</div>
+  <div class="mast">
+    <div class="brand">THE WORLD IN ONE IMAGE</div>
+    <div class="date">SUNDAY 6 DECEMBER 2026</div>
   </div>
-  <div class="dateline">
-    <span class="badge">WORLD NEWS</span>
-    <b>Sunday<br>6 December 2026</b>
-    UTC&ndash;5 to UTC+14
-  </div>
-</header>
 
-<div class="grid">
-  <div class="card">
-    <div class="top">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ff8a7a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="M5 7h14l-1.5 14h-11L5 7z"/></svg></div>
-      <div><div class="kick" style="color:#ff8a7a">United States</div><div class="where">Fort Hood, Texas</div></div>
+  <div class="lead">
+    <div class="t">Nvidia cannot file its quarterly report, and Wall Street sells it: shares fall 7.5%</div>
+    <div class="s">The chipmaker admits management failed to disclose CEO ties before the Senate. Fed, CIA and a Gulf ship collision fill the rest of the page.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="n">01 / MARKETS</div>
+      <div class="h">A rate hike looks certain, and jobs fell short</div>
+      <div class="b">Employers cut 6,000 jobs in November against a 90,000 gain expected, while the unemployment rate fell to 4%. Markets price a 25-basis-point rise next week with two more in 2027.</div>
     </div>
-    <h2>Hasan executed by firing squad for 2009 rampage</h2>
-    <p class="detail">The Army executed Nidal Hasan, convicted of the 2009 Fort Hood rampage: its first execution in 81 years, first by firing squad since World War II.</p>
-  </div>
-
-  <div class="card">
-    <div class="top">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#63b3ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 6.6L21 12l-6.4 2.4L12 21l-2.6-6.6L3 12l6.4-2.4L12 3z"/></svg></div>
-      <div><div class="kick" style="color:#63b3ff">Markets</div><div class="where">Global, on &lsquo;quantum fear&rsquo;</div></div>
+    <div class="card">
+      <div class="n">02 / RUSSIA</div>
+      <div class="h">CIA chief says Russia will not end the war</div>
+      <div class="b">John Ratcliffe backs Trump's Iran stance and says Moscow will not give up its war in Ukraine; he also warns Iran will lose all oil revenue by year-end.</div>
     </div>
-    <h2>Bitcoin drops to the $40,000 range, halved in a month</h2>
-    <p class="detail">Coinbase showed $43,041 on 5 December, down 14.74% in a day as doubts about quantum computing spread through the market.</p>
-  </div>
-
-  <div class="card">
-    <div class="top">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#5ee0a0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l3-4h10l3 4v12H4V8z"/><path d="M4 12h16"/><path d="M9 21v-4h6v4"/></svg></div>
-      <div><div class="kick" style="color:#5ee0a0">Middle East</div><div class="where">Strait of Hormuz, Gulf</div></div>
+    <div class="card">
+      <div class="n">03 / MIDDLE EAST</div>
+      <div class="h">Five ships on fire as the Gulf crisis spreads</div>
+      <div class="b">The IRGC reported five ships ablaze in its Iran war live bulletin, and Hezbollah protesters gathered in Beirut. The Pentagon says it seeks $45bn to replenish munitions stocks.</div>
     </div>
-    <h2>F-16 down over Hormuz as tankers are attacked</h2>
-    <p class="detail">A fighter jet crashed over the strait; a tanker caught fire off the UAE after two other vessels were struck, and a missile for Riyadh was downed.</p>
-  </div>
-
-  <div class="card">
-    <div class="top">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9f43" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M6 17v-6a6 6 0 0 1 12 0v6"/><path d="M4 21h16"/></svg></div>
-      <div><div class="kick" style="color:#ff9f43">China</div><div class="where">Expressway tunnel, east</div></div>
+    <div class="card">
+      <div class="n">04 / INDIA</div>
+      <div class="h">Modi to visit Canada on 11-12 December</div>
+      <div class="b">The trip is meant to seal a bilateral trade agreement. At home, SpiceJet reported a Rs 705 crore quarterly loss and said operations remain uncertain.</div>
     </div>
-    <h2>26 killed in eastern China&rsquo;s deadliest tunnel fire in years</h2>
-    <p class="detail">A truck caught fire inside an expressway tunnel, trapping people; state media say 26 died, the worst road tunnel fire in years.</p>
-  </div>
-
-  <div class="card">
-    <div class="top">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#c79bff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18.5" cy="18" r="2.2"/></svg></div>
-      <div><div class="kick" style="color:#c79bff">Washington</div><div class="where">White House</div></div>
+    <div class="card">
+      <div class="n">05 / AUSTRALIA</div>
+      <div class="h">Tens of thousands honour Bondi attack victims</div>
+      <div class="b">Tens of thousands gathered at Bondi Beach to honour those killed in the attack. PM Anthony Albanese confirmed he will contest the 2028 federal election.</div>
     </div>
-    <h2>Trump names Michael Waltz White House press secretary</h2>
-    <p class="detail">The UN ambassador and former national security adviser takes over the press office, replacing its outgoing boss.</p>
-  </div>
-
-  <div class="card">
-    <div class="top">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc857" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
-      <div><div class="kick" style="color:#ffc857">Australia</div><div class="where">Bondi Beach, one year on</div></div>
+    <div class="card">
+      <div class="n">06 / AI AND MARKETS</div>
+      <div class="h">Nvidia's board faces a governance test</div>
+      <div class="b">Lawmakers questioned board oversight after Jensen Huang's Senate testimony on chip diversions to China and his personal relationships. The company delays its 10-Q and investigates its filing.</div>
     </div>
-    <h2>One year after Bondi, Australia calls the weekend &lsquo;very difficult&rsquo;</h2>
-    <p class="detail">Commemorations mark a year since the attack that killed 15 at a Hanukkah celebration; the prime minister calls it hard for those grieving.</p>
   </div>
-</div>
 
-<footer>
-  <div><b>Sources:</b> wire and national reports filed on 6 December 2026.</div>
-  <div>One day. One image. <b>make.fun</b></div>
-</footer>
+  <div class="foot">
+    <div>Sources: Business Standard, Al Jazeera, SBS News and NDTV, all 6 December 2026</div>
+    <div>THE WORLD IN ONE IMAGE · 6 DEC 2026</div>
+  </div>
 </body>
 </html>
